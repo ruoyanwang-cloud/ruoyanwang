@@ -1,0 +1,58 @@
+.s2 { left: 90px; top: 1221px; width: 1260px; z-index: 10; }
+
+.s2__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 139px;
+}
+
+/* 左侧文本 */
+.s2__text { display: flex; flex-direction: column; gap: 36px; }
+.s2__group { display: flex; flex-direction: column; gap: 10px; }
+.s2__body { display: flex; flex-direction: column; gap: 6px; }
+
+.s2__pills { display: flex; gap: 10px; }
+.s2__pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 36px; padding: 5px 20px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: #fff;
+}
+
+/* 右侧视频块：width 574 */
+.s2__picture {
+  width: 574px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 0 0 auto;
+}
+.s2__switch { display: flex; gap: 10px; }
+.s2__switch .tag { width: 136px; flex: 1 1 0; }
+
+.s2__video { position: relative; }
+.s2__video-imgs { display: flex; gap: 10px; }
+.s2__video-imgs img {
+  width: 282px; height: 158.63px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.s2__swap {
+  position: absolute;
+  left: 262px; top: 54px;
+  width: 50px; height: 50px;
+  border-radius: 50%;
+  background: #002135;
+  border: 1.7px solid #3888c5;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+}
+
+.s2__casetext { display: flex; flex-direction: column; gap: 6px; }
+.s2__casetabs { display: flex; gap: 20px; }
+.s2__case-on  { color: #66a0c9; line-height: 1.4; }
+.s2__case-off { color: #3672a0; line-height: 1.4; }
+.s2__case-title { color: #fff; line-height: 1.4; }
+.s2__case-desc  { color: var(--text-2); line-height: 1.4; }

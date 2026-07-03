@@ -1,0 +1,64 @@
+.s1 { left: 0; top: 0; width: 1440px; height: 1057px; z-index: 10; }
+
+/* 中央 AI 视觉图：rect (540,64) 764×673 */
+.s1__hero-img {
+  position: absolute;
+  left: 540px; top: 64px;
+  width: 764px; height: 673px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* 左侧文本块：frame (90,233) width 465, vertical gap 36 */
+.s1__text {
+  position: absolute;
+  left: 90px; top: 233px;
+  width: 465px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+.s1__titleblock { display: flex; flex-direction: column; gap: 10px; }
+.s1__sub-wrap   { display: flex; flex-direction: column; gap: 10px; }
+.s1__body       { display: flex; flex-direction: column; gap: 6px; }
+
+/* 特性卡片行：frame (90,693) width 1260, space-between */
+.s1__features {
+  position: absolute;
+  left: 90px; top: 693px;
+  width: 1260px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+.s1__feat {
+  display: flex;
+  align-items: stretch;
+  flex: 1 1 0;
+}
+.s1__feat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 260px;
+}
+.s1__feat-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #f4f8fb;
+}
+.s1__feat-icon { width: 78px; height: 78px; object-fit: contain; flex: 0 0 auto; }
+.s1__feat-desc { color: var(--text-2); line-height: 1.4; }
+
+/* 卡片之间的竖向发光分隔线（设计里 -90° 旋转的 glow 组） */
+.s1__divider {
+  width: 144px;
+  height: 4px;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  margin: 0 -64px;        /* 旋转后回收水平占位 */
+  align-self: center;
+  flex: 0 0 auto;
+}

@@ -1,0 +1,25 @@
+/* 背景动效占位层 —— React Bits 预留 */
+.rb-bg {
+  position: absolute;
+  z-index: 0;            /* 始终位于内容下方 */
+  pointer-events: none;  /* 不拦截内容交互；如动效需交互可在 children 内自行开启 */
+  overflow: hidden;
+}
+
+.rb-bg__anim,
+.rb-bg__fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.rb-bg__fallback {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* 占位区在未接入动效、且开启调试时可显示边界（默认关闭） */
+.rb-bg[data-debug="true"] {
+  outline: 1px dashed rgba(56, 136, 197, 0.4);
+}

@@ -1,0 +1,110 @@
+.s4 { left: 90px; top: 2542px; width: 1260px; z-index: 10; }
+
+/* 左侧文本列：group "4-l" @ (0,0)，frame gap 50 */
+.s4__left {
+  position: absolute;
+  left: 0; top: 0;
+  width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+.s4__textblock { display: flex; flex-direction: column; gap: 13px; }
+.s4__pills { display: flex; gap: 10px; }
+.s4__pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 36px; padding: 5px 20px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: #fff;
+}
+
+/* 右侧面板：frame "4-r" @ (619,14) width 640, gap 20 */
+.s4__right {
+  position: absolute;
+  left: 619px; top: 14px;
+  width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.s4__filters { display: flex; gap: 10px; }
+.s4__filters .tag { flex: 1 1 0; }
+
+/* 面板容器（渐变描边卡） */
+.s4__panel {
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background:
+    linear-gradient(150deg, rgba(62,161,236,0.12) 0%, rgba(26,54,76,0.12) 100%);
+  border: 1.7px solid rgba(46, 156, 240, 0.3);
+}
+.s4__panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #fff;
+}
+.s4__live {
+  color: #3ee5ff;
+  text-shadow: 0 0 9px rgba(13, 21, 255, 0.56);
+}
+
+/* 模型卡网格：2 列 × 3 行 */
+.s4__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.s4__card {
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: linear-gradient(202deg, rgba(60,127,178,0.12) 0%, rgba(26,54,76,0) 100%);
+  border: 1.7px solid rgba(60, 127, 178, 0.3);
+}
+
+.s4__card-head { display: flex; align-items: center; gap: 6px; }
+.s4__logo {
+  width: 38px; height: 38px;
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+  font-size: calc(18px * var(--inv));
+  color: #fff;
+  background: linear-gradient(135deg, #00bce9 0%, #1f6eab 75%, #0e87a9 100%);
+  border: 1px solid rgba(12, 214, 255, 0.6);
+  flex: 0 0 auto;
+}
+.s4__card-id { display: flex; flex-direction: column; gap: 2px; width: 107px; }
+.s4__model-name { color: #fff; }
+.s4__model-org  { color: #fff; }
+
+.s4__badges { display: flex; gap: 6px; margin-left: auto; }
+.s4__badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 20px; padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid;
+  line-height: 1.8;
+  white-space: nowrap;
+}
+
+.s4__card-desc { color: #fff; line-height: 1.4; }
+
+.s4__card-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.s4__tag {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 20px; padding: 3px 8px;
+  border-radius: 4px;
+  color: var(--text-3);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  line-height: 1.8;
+  white-space: nowrap;
+}

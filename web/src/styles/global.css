@@ -1,0 +1,150 @@
+/* =========================================================================
+   GLINT 算法训练中心 — 还原样式
+   适配方案：整体等比缩放 + 文字反向补偿
+   - 设计画布固定 1440px 宽
+   - .stage 通过 transform: scale(--s) 缩放，使内容视觉宽度 = 视口 87.5%
+   - 图片 / 布局随之等比缩放
+   - 文字用 calc(px * --inv) 反向补偿，缩放后视觉字号 = 原始设计字号（文字不变）
+   ========================================================================= */
+
+:root {
+  /* 由 JS 按视口宽度实时计算：--s = innerWidth * 0.875 / 1440，--inv = 1/--s */
+  --s: 0.875;
+  --inv: 1.142857;
+
+  /* 颜色 token（取自设计稿） */
+  --brand: #3888c5;
+  --brand-2: #336c98;
+  --link: #3c7fb2;
+  --text: #ffffff;
+  --text-2: rgba(255, 255, 255, 0.7);   /* #ffffffb2 */
+  --text-3: rgba(255, 255, 255, 0.5);   /* #ffffff80 */
+  --text-muted: #757c80;
+  --bg-0: #000409;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg-0);
+  color: var(--text);
+  font-family: "PingFang SC", -apple-system, "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 文档纵向占位：缩放后画布的真实高度 = 设计高度 3293 × s */
+.viewport {
+  position: relative;
+  width: 100%;
+  height: calc(3293px * var(--s));
+  overflow: hidden;
+  background: var(--bg-0);
+}
+
+/* 背景动效层（ColorBends）：铺满视口，固定在内容之下 */
+.bg-fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+/* 固定 1440 设计画布，从顶部中心等比缩放 */
+.stage {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1440px;
+  height: 3293px;
+  transform: translateX(-50%) scale(var(--s));
+  transform-origin: top center;
+  z-index: 1;
+}
+
+/* ---- 文字反向补偿字号工具类（缩放后视觉字号恒定）---- */
+.t66 { font-size: calc(66px * var(--inv)); }
+.t33 { font-size: calc(33px * var(--inv)); }
+.t20 { font-size: calc(20px * var(--inv)); }
+.t17 { font-size: calc(17px * var(--inv)); }
+.t16 { font-size: calc(16px * var(--inv)); }
+.t15 { font-size: calc(15px * var(--inv)); }
+.t14 { font-size: calc(14px * var(--inv)); }
+.t12 { font-size: calc(12px * var(--inv)); }
+.t10 { font-size: calc(10px * var(--inv)); }
+
+.w500 { font-weight: 500; }
+.wn   { font-weight: 400; }
+
+/* ---- 绝对定位的屏（具体 left/top 由各屏自身样式给出）---- */
+.screen { position: absolute; }
+
+/* =========================== 公共组件 =========================== */
+
+/* 按钮（渐变胶囊 / 描边胶囊） */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  border: none;
+  transition: filter .2s, transform .2s;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn:disabled:hover { filter: none; }
+
+.btn-primary {
+  padding: 8px 24px;
+  border-radius: 50px;
+  background: linear-gradient(8deg, var(--brand) 0%, var(--brand-2) 100%);
+  color: #fff;
+}
+.btn-outline {
+  padding: 8px 24px;
+  border-radius: 50px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: #fff;
+}
+
+/* 箭头小图标 */
+.arrow {
+  width: 14px; height: 14px;
+  flex: 0 0 auto;
+}
+
+/* 发光下划线（设计里的 Group 1321315412，旋转的渐变椭圆组） */
+.glow-underline {
+  position: relative;
+  width: 144px;
+  height: 4px;
+  margin-top: 2px;
+}
+.glow-underline::before {
+  content: "";
+  position: absolute;
+  left: 12%; right: 12%; top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+  background: linear-gradient(90deg,
+    rgba(100, 208, 255, 0) 0%,
+    #64d0ff 54%,
+    rgba(100, 208, 255, 0) 100%);
+  filter: blur(.5px);
+}
+.glow-underline::after {
+  content: "";
+  position: absolute;
+  left: 30%; right: 30%; top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+  background: linear-gradient(90deg,
+    rgba(255, 255, 255, 0) 0%,
+    #ffffff 42%,
+    rgba(153, 153, 153, 0) 100%);
+}

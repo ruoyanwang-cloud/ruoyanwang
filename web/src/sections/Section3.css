@@ -1,0 +1,39 @@
+.s3 { left: 0; top: 1759px; width: 1440px; height: 702px; z-index: 10; }
+
+/* 产品截图：rect (705,91) 644×520 */
+.s3__shot {
+  position: absolute;
+  left: 705px; top: 91px;
+  width: 644px; height: 520px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* 文本块：frame (91,102) width 559, vertical gap 36 */
+.s3__text {
+  position: absolute;
+  left: 91px; top: 102px;
+  width: 559px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+.s3__block { display: flex; flex-direction: column; gap: 16px; }
+
+.s3__cols { display: flex; gap: 30px; }
+.s3__col {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.s3__feat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  padding: 10px 0;
+}
+.s3__feat svg { flex: 0 0 auto; }
+
+.s3__gift { color: #f6b027; border-color: transparent; }

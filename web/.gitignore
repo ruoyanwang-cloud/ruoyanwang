@@ -1,0 +1,5 @@
+node_modules
+.npm-cache
+dist
+_verify.png
+_crop.png
